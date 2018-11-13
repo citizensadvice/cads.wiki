@@ -131,3 +131,57 @@ The `<legend>` tag should be used to provide descriptions of the form groupings 
 <input type="reset" name="reset" value="Reset">
 ```
 
+## Examples of form labeling
+
+### _aria-labelledby_
+
+This contains the element IDs of labels in objects such as input elements, widgets, and groups. The attribute establishes relationships between objects and their labels. Assistive technology, such as screen readers, use this attribute to catalog the objects in a document so that users can navigate between them. Without an element ID, the assistive technology cannot catalog the object.
+
+To improve compatibility with user agents that do not support ARIA, you can use aria-labelledby with the `<label>` element (using the `for` attribute).
+
+```html
+<div id="billing">Billing</div>
+ 
+<div>
+    <div id="name">Name</div>
+    <input type="text" aria-labelledby="billing name"/>
+</div>
+<div>
+    <div id="address">Address</div>
+    <input type="text" aria-labelledby="billing address"/>
+</div>
+```
+
+```html
+<div id="radio_label">My radio label</div>
+<ul role="radiogroup" aria-labelledby="radio_label">
+    <li role="radio">Item #1</li>
+    <li role="radio">Item #2</li>
+    <li role="radio">Item #3</li>
+</ul>
+```
+
+### _aria-describedby_
+
+This is used to indicate the IDs of the elements that describe the object. It is used to establish a relationship between widgets or groups and text that described them. This is very similar to aria-labelledby: a label describes the essence of an object, while a description provides more information that the user might need.
+
+```html
+<div role="application" aria-labelledby="calendar" aria-describedby="info">
+    <h1 id="calendar">Calendar</h1>
+    <p id="info">
+        This calendar shows the game schedule for the Boston Red Sox.
+    </p>
+    <div role="grid">
+        ...
+    </div>
+</div>
+```
+> While the aria-labelledby overrides the <label>, aria-describedby does not. This means that aria-describedby should only be used in addition to a label (e.g., <label> or <input aria-labelledby>), not in place of one.
+
+More links on Accessibility
+
+https://www.w3.org/WAI/tutorials/forms/instructions/
+
+https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/How_to_structure_an_HTML_form
+
+https://webaim.org/techniques/forms/advanced
