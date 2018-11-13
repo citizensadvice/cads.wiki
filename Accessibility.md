@@ -10,7 +10,9 @@ Accessibility in Web development means enabling as many people as possible to us
 This approach to providing form labels is fine for people with good sight who can identify the relationship between form label and form field spatially. 
 
 ## Example of accessible code
-```<label for="first_name">Your First Name</label>
-<input id="first_name" type="text" name="fname"/>```
+``
+<label for="first_name">Your First Name</label>
+<input id="first_name" type="text" name="fname"/>
+``
  
 
